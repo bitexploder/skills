@@ -27,6 +27,9 @@ from wordfreq import zipf_frequency
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_VOCAB = SKILL_DIR / "references" / "vocab.txt"
+# Average adult silent reading rate for English nonfiction (Brysbaert, 2019).
+# https://doi.org/10.1016/j.jml.2019.104047
+READING_WPM = 238
 
 URL_RE = re.compile(r"https?://\S+|file://\S+")
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
@@ -199,8 +202,12 @@ def analyze(markdown_text: str, vocab_paths: list[Path]) -> dict[str, Any]:
                     "message": "Several sentences list figures. State the finding and cut any incidental detail.",
                 })
 
-    words = [w for w in WORD_RE.findall(full_text) if not w.isdigit()]
+    words = WORD_RE.findall(full_text)
     word_count = len(words)
+    # Descriptive only. Neither document length nor word size affects status.
+    letters = sum(char.isalpha() for word in words for char in word)
+    avg_word_letters = round(letters / word_count, 1) if word_count else None
+    reading_seconds = max(1, round(60 * word_count / READING_WPM)) if word_count else 0
     sent_count = len(sentences)
     sent_lengths = [len(WORD_RE.findall(s)) for _, s in sentences]
     avg_sent = round(sum(sent_lengths) / sent_count, 1) if sent_count else 0.0
@@ -298,12 +305,15 @@ def analyze(markdown_text: str, vocab_paths: list[Path]) -> dict[str, Any]:
     nums_per_sent = round(nums_total / sent_count, 2) if sent_count else 0.0
     passive_pct = round(100.0 * passive_sents / sent_count, 1) if sent_count else 0.0
 
-    # Simple, calm advisory status
+    # Grade estimates share inputs. Use one editorial prompt, outside the status.
+    reading_note = None
+    if fk_grade is not None and fk_grade > 14:
+        reading_note = (
+            "Above the usual grade 12–14 range. Check for tangled sentences "
+            "and keep precise technical terms."
+        )
+
     advisories: list[str] = []
-    if fk_grade is not None and fk_grade > 14.5:
-        advisories.append(f"FK grade {fk_grade} (target <= 14)")
-    if gunning_fog is not None and gunning_fog > 15.5:
-        advisories.append(f"Gunning Fog {gunning_fog} (target <= 15)")
     if avg_sent > 24.0:
         advisories.append(f"avg sentence {avg_sent}w (target <= 22w)")
     if rare_pct > 7.0:
@@ -323,6 +333,10 @@ def analyze(markdown_text: str, vocab_paths: list[Path]) -> dict[str, Any]:
     return {
         "status": status,
         "words": word_count,
+        "avg_word_letters": avg_word_letters,
+        "estimated_reading_seconds": reading_seconds,
+        "reading_wpm": READING_WPM,
+        "reading_note": reading_note,
         "sentences": sent_count,
         "fk_grade": fk_grade,
         "gunning_fog": gunning_fog,
@@ -338,6 +352,19 @@ def analyze(markdown_text: str, vocab_paths: list[Path]) -> dict[str, Any]:
         "advisories": advisories,
         "reminders": reminders,
     }
+
+
+def reading_time(seconds: int) -> str:
+    """Round the prose estimate for display without implying stopwatch precision."""
+    if seconds == 0:
+        return "no prose to time"
+    if seconds < 5:
+        return "under 5 sec"
+    step = 5 if seconds < 60 else 15
+    minutes, seconds = divmod(round(seconds / step) * step, 60)
+    if not minutes:
+        return f"~{seconds} sec"
+    return f"~{minutes} min" + (f" {seconds} sec" if seconds else "")
 
 
 def main() -> int:
@@ -361,13 +388,20 @@ def main() -> int:
 
     fk = res["fk_grade"] if res["fk_grade"] is not None else "n/a"
     fog = res["gunning_fog"] if res["gunning_fog"] is not None else "n/a"
+    size = res["avg_word_letters"] if res["avg_word_letters"] is not None else "n/a"
     print(f"Prose Check: {args.file} -> {res['status']}")
     print(
-        f"  Metrics: {res['words']}w, {res['sentences']}s | FK={fk}, Fog={fog}, "
+        f"  Length: {res['words']:,} prose words | {size} letters/word | "
+        f"Reading time: {reading_time(res['estimated_reading_seconds'])}"
+    )
+    print(
+        f"  Metrics: {res['sentences']} sentences | Flesch-Kincaid grade {fk}, Fog {fog}, "
         f"avgSent={res['avg_sentence_words']}w, passive={res['passive_sentences_pct']}% | "
         f"DeJargon={res['dejargonizer_score']} (rare={res['unallowlisted_rare_pct']}%, domain={res['domain_terms_pct']}%) | "
         f"nums/s={res['numbers_per_sentence']}"
     )
+    if res["reading_note"]:
+        print(f"  Reading level: {res['reading_note']}")
     if res["top_rare_words"]:
         print(f"  Rare words (non-vocab): {', '.join(res['top_rare_words'])}")
     if res["advisories"]:

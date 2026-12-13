@@ -62,10 +62,15 @@ I keep my samples outside the checkout.
 
 ### Check a draft
 
-The [prose checker](writing-style/scripts/prose_check.py) flags
-things worth a second look, including paragraphs that repeat the
-figures in a nearby table. It leaves the file alone. Run it from
-the repository root with [uv](https://docs.astral.sh/uv/).
+The [prose checker](writing-style/scripts/prose_check.py) shows the
+word count, average word length, and roughly how long the prose takes
+to read. A hundred words is about half a minute. That's useful to know
+when you're writing a quick reply. It's a lousy reason to cut the
+example that makes the answer clear.
+
+The checker also flags things worth a second look, including paragraphs
+that repeat the figures in a nearby table. It leaves the file alone.
+Run it from the repository root with [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv run --script writing-style/scripts/prose_check.py draft.md

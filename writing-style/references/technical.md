@@ -38,6 +38,11 @@ When one event leads to another, explain the connection in sentences.
 Save lists for steps or items the reader needs to check individually.
 Explain an unfamiliar term the first time it matters.
 
+Even when the subject takes years to learn, the sentences can be
+simple. Start by looking at the verbs. “The client initiates
+retransmission of the packet after a timeout” can become “The client
+retransmits the packet after a timeout.” The precise term is still there.
+
 Use the [technical examples](../examples/technical.md) when no
 custom sample applies. They show how the question determines which
 measurements belong in the answer.
@@ -81,6 +86,21 @@ the skill directory, using the draft's absolute path.
 ```sh
 uv run --script scripts/prose_check.py /path/to/draft.md
 ```
+
+The length line counts prose words, gives the average number of
+letters per word, and estimates reading time. It leaves out headings,
+code, tables, and standalone numbers. The estimate uses
+[238 words per minute](https://doi.org/10.1016/j.jml.2019.104047),
+the average for adults reading English nonfiction silently.
+Allow extra time for someone checking a calculation or learning a
+new idea.
+
+The [Flesch–Kincaid grade](https://support.microsoft.com/en-us/word/get-your-document-s-readability-and-level-statistics-in-microsoft-word)
+estimates a US school grade from sentence length and syllables per
+word. Grades 12–14 are a useful upper range for ordinary technical
+prose. Above that, check whether the reader has to hold several
+ideas in mind to finish a sentence. A necessary term may also push
+the score up. Leave a clear sentence alone in that case.
 
 The reminders are editorial suggestions. Use them to find a passage
 worth rereading. Keep necessary terms, thresholds, and comparisons.

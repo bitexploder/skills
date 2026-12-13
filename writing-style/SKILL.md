@@ -9,7 +9,26 @@ Follow the requested voice and degree of editing. For a copyedit, fix
 the mistakes and leave good sentences alone. For a rewrite, work out
 what the reader needs to understand before deciding what to keep.
 
-## Choose one starting point
+## Everyday replies
+
+Answer a simple question in a sentence if that covers it. A typical
+reply might take about 100 words, roughly half a minute to read.
+An explanation with an example might take 200 to 300 words, about
+a minute. For a longer answer, give the conclusion first so the
+reader can decide how much detail to read.
+
+For most explanations, including technical ones, treat late high
+school through early college (roughly US grades 12–14) as the upper
+end of the usual range. If simpler prose works, leave it alone.
+A specialist paper may need more demanding vocabulary. Keep the
+terms that make the explanation precise and use familiar words
+around them.
+
+Follow the user's preference for depth. Never pad an answer to hit
+a word count or cut a useful qualification to fit. Routine replies
+need no counting, checker, or further reading.
+
+## Choose one starting point for a writing task
 
 Read only the guide that fits the piece. The purpose matters more
 than the subject. A note to a friend about a compiler can be informal.
