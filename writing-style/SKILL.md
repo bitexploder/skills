@@ -17,12 +17,10 @@ An explanation with an example might take 200 to 300 words, about
 a minute. For a longer answer, give the conclusion first so the
 reader can decide how much detail to read.
 
-For most explanations, including technical ones, treat late high
-school through early college (roughly US grades 12–14) as the upper
-end of the usual range. If simpler prose works, leave it alone.
-A specialist paper may need more demanding vocabulary. Keep the
-terms that make the explanation precise and use familiar words
-around them.
+For project notes and technical designs, grades 9–12 are a useful
+guide. If the prose reads more easily, leave it alone. If it reads
+like an academic paper, try one simpler version. Keep the version
+that explains the idea best, even if it scores higher.
 
 Follow the user's preference for depth. Never pad an answer to hit
 a word count or cut a useful qualification to fit. Routine replies

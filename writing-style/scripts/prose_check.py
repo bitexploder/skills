@@ -307,10 +307,10 @@ def analyze(markdown_text: str, vocab_paths: list[Path]) -> dict[str, Any]:
 
     # Grade estimates share inputs. Use one editorial prompt, outside the status.
     reading_note = None
-    if fk_grade is not None and fk_grade > 14:
+    if fk_grade is not None and fk_grade > 12:
         reading_note = (
-            "Above the usual grade 12–14 range. Check for tangled sentences "
-            "and keep precise technical terms."
+            "Project writing usually aims for grades 9–12. Try one pass for clarity. "
+            "Keep precise terms and leave clear sentences alone."
         )
 
     advisories: list[str] = []

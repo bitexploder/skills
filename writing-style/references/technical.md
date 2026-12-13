@@ -97,10 +97,16 @@ new idea.
 
 The [Flesch–Kincaid grade](https://support.microsoft.com/en-us/word/get-your-document-s-readability-and-level-statistics-in-microsoft-word)
 estimates a US school grade from sentence length and syllables per
-word. Grades 12–14 are a useful upper range for ordinary technical
-prose. Above that, check whether the reader has to hold several
-ideas in mind to finish a sentence. A necessary term may also push
-the score up. Leave a clear sentence alone in that case.
+word. For most project writing, grades 9–12 are a rough guide.
+Above that, try one pass for clarity. Look for a sentence that
+makes the reader hold several ideas in mind. Can you put the main
+verb earlier or explain the steps in order?
+
+[Lampson traces a file from one disk to another](exemplars.md#end-to-end-checks)
+so the reader can see where the data might change. The passage scores
+around grade 14. The example earns its space because it shows why the
+receiver still needs to check the file on disk. Stop when the
+explanation is clear, even if the score stays high.
 
 The reminders are editorial suggestions. Use them to find a passage
 worth rereading. Keep necessary terms, thresholds, and comparisons.
