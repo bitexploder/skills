@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing Style"
+  short_description: "Edit for voice, clarity, and sound technical reporting"
+  default_prompt: "Use $writing-style to edit this draft for its audience, preserving the writer’s voice and the meaning of the evidence."

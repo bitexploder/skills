@@ -1,0 +1,61 @@
+# Technical writing
+
+Start with the question the reader brought to the report. Give the
+answer in ordinary language. Develop one thought per paragraph.
+When one event leads to another, explain the connection in sentences.
+Save lists for steps or items the reader needs to check individually.
+Explain an unfamiliar term the first time it matters.
+
+Use the [technical examples](../examples/technical.md) when no
+custom sample applies. They show how the question determines which
+measurements belong in the answer.
+
+Keep the distinction between a failure and a missing result. Preserve
+uncertainty that affects the decision. Don't invent a cause, a test
+result, a deployment decision, or a promised fix to round out a draft.
+
+## Decide what to keep
+
+For a summary, omit measurements that won't change the reader's
+understanding. Don't turn discarded detail into an automatic appendix.
+If the reader needs to compare cases or the assignment requires the
+full results, keep the exact figures together in one place. That might
+be the original report, an attached dataset, or a compact table.
+Explain the pattern in the text. Let the reader look up the values.
+When editing for style alone, preserve all figures and test conditions.
+
+A useful test is to cover the table. Can the reader still tell what
+happened and where the conclusion stops? Then cover the paragraph.
+What useful question can the table alone answer? If there isn't one,
+cut the table unless the reader asked for it.
+
+## Engineering records
+
+In a bug report, give the shortest reproduction, the observed effect,
+and the expected behavior. Keep commands and error text exact. In an
+incident review, distinguish the action that restored service from
+the evidence for the cause. Say what remains unknown.
+
+In a commit, name the change in a short imperative subject and use
+the body to explain why the previous behavior mattered. In release
+notes, lead with any action users need to take. Drop the internal
+history unless it changes that action.
+
+For a longer design explanation, consult the relevant passage in
+[the classic systems papers](exemplars.md) if useful. The Unix pipes
+passage shows how to introduce an abstraction through its use.
+
+## Read the draft once more
+
+For substantial technical Markdown, run the read-only checker from
+the skill directory, using the draft's absolute path.
+
+```sh
+uv run --script scripts/prose_check.py /path/to/draft.md
+```
+
+The reminders are editorial suggestions. Use them to find a passage
+worth rereading. Keep necessary terms, thresholds, and comparisons.
+Splitting a list of figures across sentences doesn't explain it.
+Check the finished claims against the source, including what the
+figures count and whose results they describe.

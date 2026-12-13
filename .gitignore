@@ -1,0 +1,13 @@
+# Keep local writing samples out of commits.
+private/
+examples.local/
+*-examples.md
+.config/writing-style/
+
+# Local settings and generated files
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
