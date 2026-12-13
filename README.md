@@ -2,21 +2,22 @@
 
 ## [writing-style](writing-style/SKILL.md)
 
-I kept asking agents to clean up paragraphs full of numbers. I'd get
-the same paragraph back. With a table.
+When you read an email from a friend, you can usually hear them
+saying it. You ought to be able to hear them just as clearly after
+an agent has fixed the commas.
 
-Did the agent spend more time on tasks it failed? On Terminal-Bench,
-the median failed run took more than three times as long as the
-median successful one. On DeepSWE, the two took about the same time.
+Ask a large model to write a paragraph in the style of *The Economist*
+and it'll often get pretty close. Ask it to write like you and it has
+considerably less to go on.
 
-That's what I was looking for. I can get the numbers out of the table.
+`writing-style` helps you keep your voice and cut down on AI slop.
+Give your agent a few passages you've written and point out what you
+like about them. “See how quickly this gets to the point?” is useful.
+So is “I know that’s a sentence fragment. Leave it alone.”
 
-[Technical writing](writing-style/references/technical.md) is mostly
-about getting that distinction right. There's also a guide for
-[formal prose](writing-style/references/formal.md) and one for
-[informal prose](writing-style/references/informal.md). For a
-copyedit, I want the typos fixed and the missing commas put back in.
-I'd still like to recognize the person who wrote it.
+You can use different samples for [informal notes](writing-style/references/informal.md),
+[formal letters](writing-style/references/formal.md), and
+[technical reports](writing-style/references/technical.md).
 
 ### Install
 
