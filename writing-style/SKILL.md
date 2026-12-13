@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: Draft or edit informal prose in the author’s voice, formal letters and proposals, or neutral technical reports, explanations, tickets, commits, and release notes. Use for copyediting, matching a voice, or making dense results clear.
+description: Draft or edit informal prose in the author's voice, formal letters and proposals, or clear technical writing. Use for copyediting, matching a voice, or explaining systems and results with examples from classic papers by Ritchie and Thompson, Lampson, and Shannon.
 ---
 
 # Writing style
@@ -19,7 +19,11 @@ than the subject. A note to a friend about a compiler can be informal.
 - [Formal prose](references/formal.md) for considered correspondence,
   proposals, and statements that speak for a group.
 - [Technical writing](references/technical.md) for reports, benchmarks,
-  design explanations, incident reviews, and engineering records.
+  design explanations, incident reviews, tickets, commits, and release
+  notes. Before drafting or rewriting a technical explanation or
+  report, read one passage from the
+  [classic papers](references/exemplars.md). The guide helps you pick one.
+  Skip this step for light copyedits and short engineering records.
 
 When the request leaves the tone open, follow the draft and the
 relationship with the reader. Use a clean, neutral voice for engineering
@@ -32,7 +36,9 @@ user's own writing, look in `~/.config/writing-style/examples/` for
 `informal.md`, `formal.md`, or `technical.md` to match the selected
 guide. If `WRITING_STYLE_EXAMPLES_DIR` is set, look there instead.
 If no suitable sample is available, use the examples linked in the
-guide. Read only the set that applies.
+guide. Read only the set that applies. For technical explanations,
+the classic passage guides how to explain the idea. The author's
+samples guide how the explanation sounds.
 
 For instance, adding just `informal.md` changes the voice of personal
 notes while leaving the formal and technical examples alone. A few

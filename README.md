@@ -19,6 +19,20 @@ You can use different samples for [informal notes](writing-style/references/info
 [formal letters](writing-style/references/formal.md), and
 [technical reports](writing-style/references/technical.md).
 
+### What the classic papers get right
+
+Take the paragraph on [Unix pipes](writing-style/references/exemplars.md#unix-pipes).
+Ritchie and Thompson start with two calls the reader already knows,
+`read` and `write`. By the end of the paragraph you can see why a
+program that reads a file can just as easily read the output of
+another program.
+
+For a technical explanation, the skill asks the agent to read one
+of the [original passages](writing-style/references/exemplars.md)
+before it starts. Lampson shows [when a shortcut is safe](writing-style/references/exemplars.md#hints).
+Shannon [sets the scope of a problem](writing-style/references/exemplars.md#scope)
+in a few sentences.
+
 ### Install
 
 Clone the repo and link the `writing-style` directory into your

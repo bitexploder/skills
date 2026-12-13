@@ -1,5 +1,37 @@
 # Technical writing
 
+## Start with one passage
+
+Before drafting an explanation or report, open the link that fits
+your question and read the passage under that heading. For a light
+copyedit or a short engineering record, skip this step.
+
+- **How does it work?** Ritchie and Thompson start with calls the
+  programmer already knows in [Unix pipes](exemplars.md#unix-pipes).
+  For a longer sequence, follow a session through
+  [login and logout](exemplars.md#login-and-logout). Their account
+  of [file permissions](exemplars.md#file-permissions) explains a
+  rule before showing why it needs an exception.
+- **What has to stay true?** Lampson shows how to check a
+  [fallible shortcut](exemplars.md#hints) and traces a file from
+  [one disk to another](exemplars.md#end-to-end-checks).
+- **What does the number mean?** Feynman translates an estimate
+  into [a schedule of flights](exemplars.md#risk-estimates).
+- **What question are we answering?** Shannon
+  [defines the problem](exemplars.md#scope) and puts a boundary on it.
+
+Here is the turn in Lampson's argument about hints.
+
+> Because a hint may be wrong, there must be a way to check its
+> correctness before taking any unrecoverable action.
+
+Borrow that question. If a shipping system suggests a saved address,
+what checks it before the label prints? If the source doesn't say,
+leave the question open. Keep the paper's subject and phrasing out
+of the draft unless the reader asked about the paper itself.
+
+## Explain the result
+
 Start with the question the reader brought to the report. Give the
 answer in ordinary language. Develop one thought per paragraph.
 When one event leads to another, explain the connection in sentences.
@@ -40,10 +72,6 @@ In a commit, name the change in a short imperative subject and use
 the body to explain why the previous behavior mattered. In release
 notes, lead with any action users need to take. Drop the internal
 history unless it changes that action.
-
-For a longer design explanation, consult the relevant passage in
-[the classic systems papers](exemplars.md) if useful. The Unix pipes
-passage shows how to introduce an abstraction through its use.
 
 ## Read the draft once more
 
